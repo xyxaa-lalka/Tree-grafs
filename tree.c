@@ -52,8 +52,7 @@ print_tree(struct node *root)
             continue;
         } 
         printf("%d, level %d\n", node->data, (int)a);
-
-        for(i = 0; i < N_NODES; i++)
+        for(i = 0; i < N_NODES && node->nodes[i]; i++)
             put(&queue, node->nodes[i]);
     }
 }

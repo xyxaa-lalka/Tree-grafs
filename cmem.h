@@ -9,4 +9,6 @@ void cfree(void *ptr, size_t size);
 
 size_t get_alloc_mem();
 
+const char *foalloc_mem();
+
 #endif
