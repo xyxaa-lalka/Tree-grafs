@@ -9,12 +9,12 @@
 
 int main()
 {
+    int i;
     struct node *root = NULL;
     struct queue queue;
-    int i;
     memset(&queue, 0, sizeof(struct queue));
     start_timer();
-    for(i = 0; i < 10; i++) {
+    for(i = 0; i < 100000; i++) {
         insert_int_tree(&root, &queue, &i);
     }
     end_timer();

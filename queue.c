@@ -16,15 +16,17 @@ init_node(void *data)
 void
 put(struct queue *queue, void *data)
 {
-    if(!queue)
+    struct queue_node *tmp;
+    if(!queue || !data)
         return;
     if(!queue->head) {
         queue->head = init_node(data);
-        queue->tail = queue->head->next;
+        queue->tail = queue->head;
         return;
     }
-    queue->tail = init_node(data);
-    queue->tail = queue->head->next;
+    tmp = init_node(data);
+    queue->tail->next = tmp;
+    queue->tail = tmp;
 }
 
 void*
@@ -36,8 +38,8 @@ get(struct queue *queue)
 void*
 pop(struct queue *queue)
 {
-    struct queue_node *tmp;
     void *data;
+    struct queue_node *tmp;
     if(!queue || !queue->head)
         return NULL;
     data = queue->head->data;

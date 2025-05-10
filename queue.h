@@ -8,7 +8,7 @@ struct queue {
 
 struct queue_node {
     void *data;
-    struct queue_node *next, *tail;
+    struct queue_node *next;
 };
 
 void put(struct queue *queue, void *data);
