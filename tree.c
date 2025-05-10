@@ -27,7 +27,7 @@ insert_int_tree(struct node **root, struct queue *queue, const int *data)
 {
     int i;
     if(!root)
-        return;
+        return; 
     if(!*root) {
         *root = create_node(data);
         for(i = 0; i < N_NODES; i++) {
@@ -37,30 +37,27 @@ insert_int_tree(struct node **root, struct queue *queue, const int *data)
     }
     root = pop(queue);
     *root = create_node(data);
+    if(*root == (struct node *)RESERVED)
+        return;
     for(i = 0; i < N_NODES; i++) {
         put(queue, (*root)->nodes + i);
     }
 }
 
 void
-print_tree(struct node *root)
+print_tree(struct node *root, unsigned level)
 {
-    double a;
-    int c = 1;
-    struct node *node = NULL;
-    struct queue queue; 
     int i;
-    memset(&queue, 0, sizeof(struct queue));
-    put(&queue, root);
-    while((node = pop(&queue))) {
-        a = log((double)c)/log((double)N_NODES);
-        c++;
-        if(node == (struct node*)RESERVED) {
-            printf("NULL, level %d\n", (int)a);
-            continue;
-        } 
-        printf("%d, level %d\n", node->data, (int)a);
-        for(i = 0; i < N_NODES && node->nodes[i]; i++)
-            put(&queue, node->nodes[i]);
+    static const unsigned int space = 2;
+    if(!root)
+        return;
+    for(i = 0; i < level * space; i++)
+        printf("-");
+    if(root != (struct node*)RESERVED) {
+        printf(">%d\n", root->data);
+        for(i = 0; i < N_NODES; i++)
+            print_tree(root->nodes[i], level + 1);
+       return;
     }
+    printf(">NIL\n");
 }

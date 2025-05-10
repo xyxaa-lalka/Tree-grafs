@@ -9,17 +9,19 @@
 
 int main()
 {
-    int i;
+    int i = 10;
     struct node *root = NULL;
     struct queue queue;
     memset(&queue, 0, sizeof(struct queue));
     start_timer();
-    for(i = 0; i < 100000; i++) {
+    insert_int_tree(&root, &queue, &i);
+    insert_int_tree(&root, &queue, NULL);
+    for(i = 1; i < 3; i++) {
         insert_int_tree(&root, &queue, &i);
     }
     end_timer();
     delete(&queue);
-    print_tree(root);
+    print_tree(root, 0);
     printf("allocated memory %s\n", foalloc_mem());
     printf("time %s sec, vertex %d\n", fodiff_time(), i);
     return 0;

@@ -14,7 +14,7 @@ void insert_int_tree(struct node **root,
                      struct queue *queue,
                      const int *data);
 
-void print_tree(struct node *root);
+void print_tree(struct node *root, unsigned level);
 
 
 #endif
