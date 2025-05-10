@@ -7,14 +7,14 @@ static struct queue_node*
 init_node(void *data)
 {
     struct queue_node *node;
-    node = cmalloc(sizeof(struct queue));
+    node = cmalloc(sizeof(struct queue_node));
     node->data = data;
     node->next = NULL;
     return node;
 }
 
 void
-put(struct queue *queue, void *data)
+put(Queue *queue, void *data)
 {
     struct queue_node *tmp;
     if(!queue || !data)
@@ -30,13 +30,13 @@ put(struct queue *queue, void *data)
 }
 
 void*
-get(struct queue *queue)
+get(Queue *queue)
 {
     return (queue || queue->head) ? queue->head->data : NULL;
 }
 
 void*
-pop(struct queue *queue)
+pop(Queue *queue)
 {
     void *data;
     struct queue_node *tmp;
@@ -50,7 +50,7 @@ pop(struct queue *queue)
 }
 
 void 
-delete(struct queue *queue)
+delete(Queue *queue)
 {
     while(pop(queue));
 }

@@ -11,8 +11,8 @@ int main()
 {
     int i = 10;
     struct node *root = NULL;
-    struct queue queue;
-    memset(&queue, 0, sizeof(struct queue));
+    Queue queue;
+    memset(&queue, 0, sizeof(Queue));
     start_timer();
     insert_int_tree(&root, &queue, &i);
     insert_int_tree(&root, &queue, NULL);
