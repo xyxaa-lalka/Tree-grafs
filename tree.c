@@ -24,7 +24,7 @@ create_node(const int *data)
 }
 
 void
-insert_int_tree(struct node **root, struct queue *queue, const int *data) 
+insert_int_tree(struct node **root, Queue *queue, const int *data) 
 {
     int i;
     if(!root)
@@ -49,7 +49,7 @@ void
 print_tree(struct node *root, unsigned level)
 {
     int i;
-    static const unsigned int space = 2;
+    const unsigned space = 2;
     if(!root)
         return;
     for(i = 0; i < level * space; i++)
@@ -69,8 +69,8 @@ create_tree_FILE(FILE *stream)
     int st, data;
     char c;
     struct node *root = NULL;
-    struct queue queue;
-    memset(&queue, 0, sizeof(struct queue)); 
+    Queue queue;
+    memset(&queue, 0, sizeof(Queue)); 
     do {
         st = fscanf(stream, "%d", &data);
         if(st == 1) {

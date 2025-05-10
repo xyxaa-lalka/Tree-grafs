@@ -1,22 +1,17 @@
 #ifndef QUEUE_H
 #define QUEUE_H
+typedef struct queue {
+    struct queue_node *head;
+    struct queue_node *tail;
+} Queue;
 
 struct queue_node {
     void *data;
     struct queue_node *next;
 };
 
-struct queue {
-    struct queue_node *head;
-    struct queue_node *tail;
-};
-
-void put(struct queue *queue, void *data);
-
-void *get(struct queue *queue);
-
-void *pop(struct queue *queue);
-
-void delete(struct queue *queue);
-
+void put(Queue *queue, void *data);
+void *get(Queue *queue);
+void *pop(Queue *queue);
+void delete(Queue *queue);
 #endif
