@@ -14,14 +14,13 @@ int main()
     struct queue queue;
     memset(&queue, 0, sizeof(struct queue));
     start_timer();
-    for(i = 0; i < 1000000; i++) {
+    for(i = 0; i < 100000; i++) {
         insert_int_tree(&root, &queue, &i);
     }
     end_timer();
     delete(&queue);
-    /*print_tree(root);
+    print_tree(root);
     printf("allocated memory %s\n", foalloc_mem());
-    */
     printf("time %s sec, vertex %d\n", fodiff_time(), i);
     return 0;
 }
