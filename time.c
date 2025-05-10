@@ -1,10 +1,11 @@
-#include "utils.h"
 #include <sys/time.h>
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h> 
+#include "time.h"
 
-enum { buf_size = 64 };
+
+enum { size_fstr = 64 };
+
+static char fstr[size_fstr] = "None";
 
 static struct timeval before, after;
 
@@ -12,18 +13,15 @@ void start_timer() { gettimeofday(&before, NULL); }
 
 void end_timer() { gettimeofday(&after, NULL); }
 
-double get_res()
+const char *fodiff_time()
 {
-	char buf[buf_size];
-	const int s_msec = 1000;
-	double msec_time;
-	long second = after.tv_sec - before.tv_sec;
-	long u_second = after.tv_usec - before.tv_usec;
-	if(u_second < 0) {
-		second--;
-		u_second *= -1;
+    const int usec_in_sec = 1000000;
+	long long sec = after.tv_sec - before.tv_sec;
+	long long usec = after.tv_usec - before.tv_usec;
+	if(usec < 0) {
+		sec--;
+		usec += usec_in_sec;
 	}
-	sprintf(buf, "%ld.%06ld", second, u_second);
-	msec_time = strtod(buf, NULL) * s_msec;
-	return msec_time;	
+	snprintf(fstr, size_fstr, "%lld.%06lld", sec, usec);
+    return fstr;
 }
