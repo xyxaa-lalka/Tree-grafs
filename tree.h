@@ -1,7 +1,7 @@
 #ifndef TREE_H
 #define TREE_H
 
-#define N_NODES 2 
+#define N_NODES 3
 
 struct node {
     int data;
