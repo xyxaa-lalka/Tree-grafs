@@ -1,5 +1,6 @@
 #ifndef QUEUE_H
 #define QUEUE_H
+
 typedef struct queue {
     struct queue_node *head;
     struct queue_node *tail;

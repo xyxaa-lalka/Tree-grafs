@@ -2,11 +2,8 @@
 #include <stdio.h>
 #include "time.h"
 
-
 enum { size_fstr = 64 };
-
 static char fstr[size_fstr] = "None";
-
 static struct timeval before, after;
 
 void start_timer() { gettimeofday(&before, NULL); }

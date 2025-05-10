@@ -8,11 +8,9 @@ enum {
 };
 
 static size_t count = 0;
-
 static char *prefix[] = {
     "", "KB", "MB", "GB"
 };
-
 static char fstr[size_fstr] = "None";
 
 void *cmalloc(size_t size) 

@@ -3,8 +3,7 @@
 #include "queue.h" 
 #include "cmem.h"
 
-static struct queue_node*
-init_node(void *data)
+static struct queue_node* init_node(void *data)
 {
     struct queue_node *node;
     node = cmalloc(sizeof(struct queue_node));
@@ -13,8 +12,7 @@ init_node(void *data)
     return node;
 }
 
-void
-put(Queue *queue, void *data)
+void put(Queue *queue, void *data)
 {
     struct queue_node *tmp;
     if(!queue || !data)
@@ -29,14 +27,12 @@ put(Queue *queue, void *data)
     queue->tail = tmp;
 }
 
-void*
-get(Queue *queue)
+void* get(Queue *queue)
 {
     return (queue || queue->head) ? queue->head->data : NULL;
 }
 
-void*
-pop(Queue *queue)
+void* pop(Queue *queue)
 {
     void *data;
     struct queue_node *tmp;
@@ -49,8 +45,4 @@ pop(Queue *queue)
     return data;
 }
 
-void 
-delete(Queue *queue)
-{
-    while(pop(queue));
-}
+void delete(Queue *queue) { while(pop(queue)); }

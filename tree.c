@@ -9,8 +9,7 @@
 
 #define RESERVED 0x1
 
-struct node* 
-create_node(const int *data)
+struct node* create_node(const int *data)
 {
     struct node *node;
     if(!data) {
@@ -23,8 +22,9 @@ create_node(const int *data)
     return node;
 }
 
-void
-insert_int_tree(struct node **root, Queue *queue, const int *data) 
+void insert_int_tree(struct node **root,
+                     Queue *queue,
+                     const int *data) 
 {
     int i;
     if(!root)
@@ -45,8 +45,7 @@ insert_int_tree(struct node **root, Queue *queue, const int *data)
     }
 }
 
-void
-print_tree(struct node *root, unsigned level)
+void print_tree(struct node *root, unsigned level)
 {
     int i;
     const unsigned space = 2;
@@ -63,8 +62,7 @@ print_tree(struct node *root, unsigned level)
     printf(">NIL\n");
 }
 
-struct node*
-create_tree_FILE(FILE *stream)
+struct node* create_tree_FILE(FILE *stream)
 {
     int st, data;
     char c;
