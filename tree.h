@@ -5,9 +5,10 @@
 
 struct node {
     int data;
-    unsigned int size;
     struct node *nodes[N_NODES];
 };
+
+struct node* create_node(const int *data);
 
 void insert_int_tree(struct node **root,
                      struct queue **queue,

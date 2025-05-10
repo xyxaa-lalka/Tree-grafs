@@ -10,6 +10,8 @@ static struct timeval before, after;
 
 void start_timer()
 {
+    memset(&before, 0, sizeof(struct timeval));
+    memset(&after, 0, sizeof(struct timeval));
 	gettimeofday(&before, NULL);
 }
 

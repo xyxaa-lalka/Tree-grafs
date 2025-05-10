@@ -3,7 +3,7 @@
 
 struct queue {
     void *data;
-    struct queue *next;
+    struct queue *next, *tail;
 };
 
 void put(struct queue **queue, void *data);

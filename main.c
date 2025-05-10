@@ -12,12 +12,13 @@ int main()
     struct queue *queue = NULL;
     int i;
     start_timer();
-    for(i = 0; i < 1000; i++)
+    for(i = 0; i < 10; i++) {
         insert_int_tree(&root, &queue, &i);
+    }
     end_timer();
     delete(&queue);
-    /*print_tree(root);*/
+    print_tree(root);
     printf("allocated memory %s\n", foalloc_mem());
-    printf("time %g msec\n", get_res()); 
+    printf("time %g, vertex %d\n", get_res(), i);
     return 0;
 }

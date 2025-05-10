@@ -3,6 +3,8 @@
 #include "queue.h" 
 #include "cmem.h"
 
+static struct queue **next = NULL;
+
 void put(struct queue **queue, void *data)
 {
     if(!queue)
@@ -11,16 +13,15 @@ void put(struct queue **queue, void *data)
         (*queue) = cmalloc(sizeof(struct queue));
         (*queue)->data = data;
         (*queue)->next = NULL;
+        next = &(*queue)->next;
         return;
     }
-    put(&(*queue)->next, data);
+    put(next, data);
 }
 
 void *get(struct queue **queue)
 {
-    if(!queue)
-        return NULL;
-    return (*queue)->data;
+    return (queue || *queue) ? (*queue)->data : NULL;
 }
 
 void *pop(struct queue **queue)
