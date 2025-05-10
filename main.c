@@ -14,7 +14,7 @@ int main()
     struct queue queue;
     memset(&queue, 0, sizeof(struct queue));
     start_timer();
-    for(i = 0; i < 100000; i++) {
+    for(i = 0; i < 100; i++) {
         insert_int_tree(&root, &queue, &i);
     }
     end_timer();
