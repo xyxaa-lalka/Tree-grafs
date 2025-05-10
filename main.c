@@ -6,7 +6,7 @@
 #include "cmem.h"
 #include "time.h"
 
-
+/*
 int main()
 {
     int i = 10;
@@ -24,5 +24,17 @@ int main()
     print_tree(root, 0);
     printf("allocated memory %s\n", foalloc_mem());
     printf("time %s sec, vertex %d\n", fodiff_time(), i);
+    return 0;
+}
+
+*/
+
+int main()
+{
+    struct node *root;
+    root = create_tree_FILE(stdin);
+    print_tree(root, 0);
+    printf("allocated memory %s\n", foalloc_mem());
+    printf("time %s sec\n", fodiff_time());
     return 0;
 }

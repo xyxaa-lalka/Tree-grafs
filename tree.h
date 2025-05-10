@@ -16,5 +16,7 @@ void insert_int_tree(struct node **root,
 
 void print_tree(struct node *root, unsigned level);
 
+struct node *create_tree_FILE(FILE *stream);
+
 
 #endif

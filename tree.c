@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <math.h>
+#include <ctype.h>
 #include "queue.h"
 #include "tree.h"
 #include "cmem.h"
@@ -60,4 +61,26 @@ print_tree(struct node *root, unsigned level)
        return;
     }
     printf(">NIL\n");
+}
+
+struct node*
+create_tree_FILE(FILE *stream)
+{
+    int st, data;
+    char c;
+    struct node *root = NULL;
+    struct queue queue;
+    memset(&queue, 0, sizeof(struct queue)); 
+    do {
+        st = fscanf(stream, "%d", &data);
+        if(st == 1) {
+            insert_int_tree(&root, &queue, &data);
+        } else if (st == 0) {
+            st = fscanf(stream, "%c", &c);
+            if(st == 1 && c == '#')
+                insert_int_tree(&root, &queue, NULL); 
+        }
+    } while(st != EOF);
+    delete(&queue); 
+    return root;
 }
