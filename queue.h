@@ -2,16 +2,21 @@
 #define QUEUE_H
 
 struct queue {
-    void *data;
-    struct queue *next, *tail;
+    struct queue_node *head;
+    struct queue_node *tail;
 };
 
-void put(struct queue **queue, void *data);
+struct queue_node {
+    void *data;
+    struct queue_node *next, *tail;
+};
 
-void *get(struct queue **queue);
+void put(struct queue *queue, void *data);
 
-void *pop(struct queue **queue);
+void *get(struct queue *queue);
 
-void delete(struct queue **queue);
+void *pop(struct queue *queue);
+
+void delete(struct queue *queue);
 
 #endif

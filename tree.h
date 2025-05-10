@@ -11,7 +11,7 @@ struct node {
 struct node* create_node(const int *data);
 
 void insert_int_tree(struct node **root,
-                     struct queue **queue,
+                     struct queue *queue,
                      const int *data);
 
 void print_tree(struct node *root);

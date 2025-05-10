@@ -22,18 +22,10 @@ create_node(const int *data)
     return node;
 }
 
-struct queue*
-generate_queue(struct node **root)
-{
-    struct queue *queue = NULL;
-    return queue;
-}
-
 void
-insert_int_tree(struct node **root, struct queue **queue, const int *data) 
+insert_int_tree(struct node **root, struct queue *queue, const int *data) 
 {
     int i;
-    struct queue *tmp;
     if(!root)
         return;
     if(!*root) {
@@ -55,9 +47,10 @@ print_tree(struct node *root)
 {
     double a;
     int c = 1;
-    struct queue *queue = NULL; 
     struct node *node = NULL;
+    struct queue queue; 
     int i;
+    memset(&queue, 0, sizeof(struct queue));
     put(&queue, root);
     while((node = pop(&queue))) {
         a = log((double)c)/log((double)N_NODES);

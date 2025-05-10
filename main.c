@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <stdio.h>
+#include <string.h>
 #include "queue.h"
 #include "tree.h"
 #include "cmem.h"
@@ -9,8 +10,9 @@
 int main()
 {
     struct node *root = NULL;
-    struct queue *queue = NULL;
+    struct queue queue;
     int i;
+    memset(&queue, 0, sizeof(struct queue));
     start_timer();
     for(i = 0; i < 10; i++) {
         insert_int_tree(&root, &queue, &i);
