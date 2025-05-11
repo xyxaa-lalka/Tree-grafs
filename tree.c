@@ -52,7 +52,7 @@ void print_tree(struct node *root, unsigned level)
     if(!root)
         return;
     for(i = 0; i < level * space; i++)
-        printf("-");
+        putchar('-');
     if(root != (struct node*)RESERVED) {
         printf(">%d\n", root->data);
         for(i = 0; i < N_NODES; i++)
